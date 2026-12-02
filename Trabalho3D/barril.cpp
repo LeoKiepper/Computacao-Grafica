@@ -64,7 +64,7 @@ void Barril::Rola(GLdouble dt){
     GLdouble r = escala * cfg.geometriaBase.barril.diametro / 2.0;
     anguloRolagem += (vel * dt / r) * 180.0 / M_PI;
     if(inimigo){
-        inimigo->Anda(dt);
+        inimigo->AndaFrente(dt);
         inimigo->MiraInimigo(dt);
     }
 

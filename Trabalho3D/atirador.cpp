@@ -164,7 +164,7 @@ void Atirador::Desenha(){
 #pragma endregion // Funções de desenho
 
 // Funções de controle
-void Atirador::Anda(GLdouble dt){
+void Atirador::AndaFrente(GLdouble dt){
     GLdouble vel = gVel;
     GLdouble desl = dt * vel;
 
@@ -344,4 +344,10 @@ Vec3 Atirador::OrigemLaser() const {
     return armaParaMundo(Vec3{escala * (b.posyArma + b.comprimentoArma/2.0 + cfg.geometriaBase.miraLaser.sobressalto),
                               escala * b.larguraArma / 2.0,
                               escala * b.alturaArma / 2.0});
+}
+void Atirador::AndaLado(GLdouble dt){
+    GLdouble desl = dt * gVel;
+    gPos_x -= desl * sin(gTheta_jogador*M_PI/180);
+    gPos_y += desl * cos(gTheta_jogador*M_PI/180);
+    if (limiteArena) limiteArena(gPos_x, gPos_y);
 }

@@ -56,7 +56,8 @@ class Atirador{
                 this->escala = cfg.geometria.jogadores.raioCabeca / cfg.geometriaBase.jogadores.raioCabeca;
             }
         void Desenha();
-        void Anda(GLdouble dt);
+        void AndaFrente(GLdouble dt);
+        void AndaLado(GLdouble dt);
         void Gira(GLdouble dt);
         void GiraArma(GLdouble delta, GLdouble dt);
         void MiraJogador(GLdouble dx, GLdouble dy);

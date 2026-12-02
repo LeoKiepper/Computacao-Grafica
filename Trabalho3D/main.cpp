@@ -710,6 +710,14 @@ void keyPress(unsigned char key, int x, int y){
         case 'S':
             keyStatus[(int)('s')] = 1;
             break;
+        case 'q':
+        case 'Q':
+            keyStatus[(int)('q')] = 1;
+            break;
+        case 'e':
+        case 'E':
+            keyStatus[(int)('e')] = 1;
+            break;
         case 'p':
         case 'P':
             alternaPausa();
@@ -775,11 +783,12 @@ void idle(void){
 
 
     // Trata teclas
-    if(keyStatus[(int)('w')]) jogador->Anda(dt_ms);
-    if(keyStatus[(int)('s')]) jogador->Anda(-dt_ms);
-    if(keyStatus[(int)('a')]) jogador->Gira(dt_ms);
-    if(keyStatus[(int)('d')]) jogador->Gira(-dt_ms);
-
+    if(keyStatus[(int)('w')]) jogador->AndaFrente(dt_ms);
+    if(keyStatus[(int)('s')]) jogador->AndaFrente(-dt_ms);
+    if(keyStatus[(int)('a')]) jogador->AndaLado(dt_ms);
+    if(keyStatus[(int)('d')]) jogador->AndaLado(-dt_ms);
+    if(keyStatus[(int)('q')]) jogador->Gira(dt_ms);
+    if(keyStatus[(int)('e')]) jogador->Gira(-dt_ms);
 
     // Trata mouse
     GLdouble radPorPixel = cfg.jogo.controles.sensibilidadeMouseArma
